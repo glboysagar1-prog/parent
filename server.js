@@ -60,6 +60,10 @@ let childSocket = null;
 // ============= REST API (for quick checks) =============
 app.use(express.json());
 
+app.get('/', (req, res) => {
+    res.send('<h1>✅ ParentGuard Server is Running Live!</h1><p>The WebSocket connections are active and waiting for devices.</p>');
+});
+
 app.get('/api/status', (req, res) => {
     res.json({
         childOnline: childState.online,
